@@ -38,7 +38,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34755"
+  resourceVersion: "34768"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -419,17 +419,16 @@ status:
     type: Initialized
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with unready status: [compute volumecontainerdisk]'
+    message: corresponding condition of pod readiness gate "kubevirt.io/virtual-machine-unpaused"
+      does not exist.
     observedGeneration: 1
-    reason: ContainersNotReady
+    reason: ReadinessGatesNotReady
     status: "False"
     type: Ready
   - lastProbeTime: null
-    lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with unready status: [compute volumecontainerdisk]'
+    lastTransitionTime: "2025-11-10T16:17:44Z"
     observedGeneration: 1
-    reason: ContainersNotReady
-    status: "False"
+    status: "True"
     type: ContainersReady
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
@@ -437,16 +436,36 @@ status:
     status: "True"
     type: PodScheduled
   containerStatuses:
-  - image: quay.io/kubevirt/virt-launcher:v1.6.2
-    imageID: ""
+  - allocatedResources:
+      cpu: 100m
+      devices.kubevirt.io/kvm: "1"
+      devices.kubevirt.io/tun: "1"
+      devices.kubevirt.io/vhost-net: "1"
+      ephemeral-storage: 50M
+      memory: "4584374273"
+    containerID: containerd://4e87b3bde621fea4d828bcc468ff5a6eabf4d8d08bf38fce6a0eca9b7bc6350f
+    image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: quay.io/kubevirt/virt-launcher@sha256:66f02bfd67bfdbe59ea9c0139270d9efba4e1491e1ef81bccde5bd6c7794333d
     lastState: {}
     name: compute
-    ready: false
+    ready: true
+    resources:
+      limits:
+        devices.kubevirt.io/kvm: "1"
+        devices.kubevirt.io/tun: "1"
+        devices.kubevirt.io/vhost-net: "1"
+      requests:
+        cpu: 100m
+        devices.kubevirt.io/kvm: "1"
+        devices.kubevirt.io/tun: "1"
+        devices.kubevirt.io/vhost-net: "1"
+        ephemeral-storage: 50M
+        memory: "4584374273"
     restartCount: 0
-    started: false
+    started: true
     state:
-      waiting:
-        reason: PodInitializing
+      running:
+        startedAt: "2025-11-10T16:17:42Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-private
       name: private
@@ -462,16 +481,29 @@ status:
       name: container-disks
     - mountPath: /var/run/kubevirt/hotplug-disks
       name: hotplug-disks
-  - image: mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
-    imageID: ""
+  - allocatedResources:
+      cpu: 1m
+      ephemeral-storage: 50M
+      memory: 1M
+    containerID: containerd://8d55a3059541a110e2b6e9348a146bfc20b7100a4e7126c0143bb4e1a8a5ad0e
+    image: docker.io/mcas/kubevirt-ubuntu-20.04:latest
+    imageID: docker.io/mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
     lastState: {}
     name: volumecontainerdisk
-    ready: false
+    ready: true
+    resources:
+      limits:
+        cpu: 10m
+        memory: 40M
+      requests:
+        cpu: 1m
+        ephemeral-storage: 50M
+        memory: 1M
     restartCount: 0
-    started: false
+    started: true
     state:
-      waiting:
-        reason: PodInitializing
+      running:
+        startedAt: "2025-11-10T16:17:43Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-ephemeral-disks/container-disk-data/0db2c294-c52e-4609-ab18-cfd86f00cb81
       name: container-disks
@@ -568,7 +600,7 @@ status:
     - mountPath: /usr/bin
       name: virt-bin-share-dir
   observedGeneration: 1
-  phase: Pending
+  phase: Running
   podIP: 192.168.68.199
   podIPs:
   - ip: 192.168.68.199
