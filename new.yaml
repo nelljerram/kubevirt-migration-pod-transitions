@@ -27,7 +27,7 @@ metadata:
     kubevirt.io: virt-launcher
     kubevirt.io/created-by: 0db2c294-c52e-4609-ab18-cfd86f00cb81
     kubevirt.io/migrationJobUID: 1d03ad9d-25df-48dd-8a61-71aaf58752a6
-    kubevirt.io/nodeName: nell-bz-nlg8-kadm-node-0
+    kubevirt.io/nodeName: nell-bz-nlg8-kadm-node-1
     vm: vm1
     vm.kubevirt.io/name: vm1
   name: virt-launcher-vm1-xhwgc
@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34810"
+  resourceVersion: "34814"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
