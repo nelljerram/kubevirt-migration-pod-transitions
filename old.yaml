@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34430"
+  resourceVersion: "34831"
   uid: 999fb02f-8cb5-426e-9545-7f7bee526159
 spec:
   affinity:
@@ -425,14 +425,18 @@ status:
     status: "True"
     type: Initialized
   - lastProbeTime: null
-    lastTransitionTime: "2025-11-10T16:16:14Z"
+    lastTransitionTime: "2025-11-10T16:17:52Z"
+    message: 'containers with unready status: [volumecontainerdisk]'
     observedGeneration: 1
-    status: "True"
+    reason: ContainersNotReady
+    status: "False"
     type: Ready
   - lastProbeTime: null
-    lastTransitionTime: "2025-11-10T16:16:05Z"
+    lastTransitionTime: "2025-11-10T16:17:52Z"
+    message: 'containers with unready status: [volumecontainerdisk]'
     observedGeneration: 1
-    status: "True"
+    reason: ContainersNotReady
+    status: "False"
     type: ContainersReady
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:15:59Z"
@@ -494,7 +498,7 @@ status:
     imageID: docker.io/mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
     lastState: {}
     name: volumecontainerdisk
-    ready: true
+    ready: false
     resources:
       limits:
         cpu: 10m
@@ -504,9 +508,13 @@ status:
         ephemeral-storage: 50M
         memory: 1M
     restartCount: 0
-    started: true
+    started: false
     state:
-      running:
+      terminated:
+        containerID: containerd://ce565b0f74bb30f16f591e86ee646bf98d9c22823f1a7ae339725463590469f5
+        exitCode: 0
+        finishedAt: "2025-11-10T16:17:52Z"
+        reason: Completed
         startedAt: "2025-11-10T16:16:05Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-ephemeral-disks/container-disk-data/0db2c294-c52e-4609-ab18-cfd86f00cb81
