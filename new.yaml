@@ -38,7 +38,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34734"
+  resourceVersion: "34742"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -414,7 +414,7 @@ status:
     type: PodReadyToStartContainers
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with incomplete status: [container-disk-binary volumecontainerdisk-init]'
+    message: 'containers with incomplete status: [volumecontainerdisk-init]'
     observedGeneration: 1
     reason: ContainersNotInitialized
     status: "False"
@@ -509,16 +509,31 @@ status:
       name: private
       readOnly: true
       recursiveReadOnly: Disabled
-  - image: quay.io/kubevirt/virt-launcher:v1.6.2
-    imageID: ""
+  - allocatedResources:
+      cpu: 10m
+      memory: 1M
+    containerID: containerd://687d8d28f786f1a58f6a4c13ee8a64c5d53ac92145fdb02744900ecbf637c6ff
+    image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: quay.io/kubevirt/virt-launcher@sha256:66f02bfd67bfdbe59ea9c0139270d9efba4e1491e1ef81bccde5bd6c7794333d
     lastState: {}
     name: container-disk-binary
-    ready: false
+    ready: true
+    resources:
+      limits:
+        cpu: 100m
+        memory: 40M
+      requests:
+        cpu: 10m
+        memory: 1M
     restartCount: 0
     started: false
     state:
-      waiting:
-        reason: PodInitializing
+      terminated:
+        containerID: containerd://687d8d28f786f1a58f6a4c13ee8a64c5d53ac92145fdb02744900ecbf637c6ff
+        exitCode: 0
+        finishedAt: "2025-11-10T16:17:39Z"
+        reason: Completed
+        startedAt: "2025-11-10T16:17:39Z"
     volumeMounts:
     - mountPath: /init/usr/bin
       name: virt-bin-share-dir
