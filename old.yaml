@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34831"
+  resourceVersion: "34857"
   uid: 999fb02f-8cb5-426e-9545-7f7bee526159
 spec:
   affinity:
@@ -426,14 +426,14 @@ status:
     type: Initialized
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:52Z"
-    message: 'containers with unready status: [volumecontainerdisk]'
+    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
     reason: ContainersNotReady
     status: "False"
     type: Ready
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:52Z"
-    message: 'containers with unready status: [volumecontainerdisk]'
+    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
     reason: ContainersNotReady
     status: "False"
@@ -456,7 +456,7 @@ status:
     imageID: quay.io/kubevirt/virt-launcher@sha256:66f02bfd67bfdbe59ea9c0139270d9efba4e1491e1ef81bccde5bd6c7794333d
     lastState: {}
     name: compute
-    ready: true
+    ready: false
     resources:
       limits:
         devices.kubevirt.io/kvm: "1"
@@ -470,9 +470,13 @@ status:
         ephemeral-storage: 50M
         memory: "4584374273"
     restartCount: 0
-    started: true
+    started: false
     state:
-      running:
+      terminated:
+        containerID: containerd://d42980f6336259512583d1dd45e8fb4758dc6c885bbcc2cde440e4692dd6e64e
+        exitCode: 0
+        finishedAt: "2025-11-10T16:17:59Z"
+        reason: Completed
         startedAt: "2025-11-10T16:16:04Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-private
