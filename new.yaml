@@ -38,7 +38,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34725"
+  resourceVersion: "34734"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -408,28 +408,27 @@ spec:
 status:
   conditions:
   - lastProbeTime: null
-    lastTransitionTime: "2025-11-10T16:17:38Z"
+    lastTransitionTime: "2025-11-10T16:17:39Z"
     observedGeneration: 1
-    status: "False"
+    status: "True"
     type: PodReadyToStartContainers
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with incomplete status: [guest-console-log container-disk-binary
-      volumecontainerdisk-init]'
+    message: 'containers with incomplete status: [container-disk-binary volumecontainerdisk-init]'
     observedGeneration: 1
     reason: ContainersNotInitialized
     status: "False"
     type: Initialized
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with unready status: [guest-console-log compute volumecontainerdisk]'
+    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
     reason: ContainersNotReady
     status: "False"
     type: Ready
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
-    message: 'containers with unready status: [guest-console-log compute volumecontainerdisk]'
+    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
     reason: ContainersNotReady
     status: "False"
@@ -484,16 +483,27 @@ status:
   hostIPs:
   - ip: 10.138.15.192
   initContainerStatuses:
-  - image: quay.io/kubevirt/virt-launcher:v1.6.2
-    imageID: ""
+  - allocatedResources:
+      cpu: 5m
+      memory: 35M
+    containerID: containerd://1784892016fe50a520bdb207ef9b090ffdd230e718d80ee44241b8a4f5ed15dc
+    image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: quay.io/kubevirt/virt-launcher@sha256:66f02bfd67bfdbe59ea9c0139270d9efba4e1491e1ef81bccde5bd6c7794333d
     lastState: {}
     name: guest-console-log
-    ready: false
+    ready: true
+    resources:
+      limits:
+        cpu: 15m
+        memory: 60M
+      requests:
+        cpu: 5m
+        memory: 35M
     restartCount: 0
-    started: false
+    started: true
     state:
-      waiting:
-        reason: PodInitializing
+      running:
+        startedAt: "2025-11-10T16:17:38Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-private
       name: private
@@ -529,5 +539,8 @@ status:
       name: virt-bin-share-dir
   observedGeneration: 1
   phase: Pending
+  podIP: 192.168.68.199
+  podIPs:
+  - ip: 192.168.68.199
   qosClass: Burstable
   startTime: "2025-11-10T16:17:38Z"
