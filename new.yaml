@@ -9,6 +9,7 @@ metadata:
     kubectl.kubernetes.io/default-container: compute
     kubevirt.io/allow-pod-bridge-network-live-migration: "true"
     kubevirt.io/domain: vm1
+    kubevirt.io/migration-target-ready-timestamp: 2025-11-10 16:17:51 +0000 UTC
     kubevirt.io/migrationJobName: kubevirt-migrate-vm-4qvjs
     kubevirt.io/migrationTransportUnix: "true"
     kubevirt.io/nonroot: "true"
@@ -38,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34768"
+  resourceVersion: "34805"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
