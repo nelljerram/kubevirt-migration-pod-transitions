@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34864"
+  resourceVersion: "34871"
   uid: 999fb02f-8cb5-426e-9545-7f7bee526159
 spec:
   affinity:
@@ -619,7 +619,7 @@ status:
     - mountPath: /usr/bin
       name: virt-bin-share-dir
   observedGeneration: 1
-  phase: Running
+  phase: Succeeded
   podIP: 192.168.120.75
   podIPs:
   - ip: 192.168.120.75
