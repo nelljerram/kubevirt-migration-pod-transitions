@@ -35,7 +35,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34714"
+  resourceVersion: "34719"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -406,7 +406,125 @@ status:
   conditions:
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:38Z"
+    observedGeneration: 1
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2025-11-10T16:17:38Z"
+    message: 'containers with incomplete status: [guest-console-log container-disk-binary
+      volumecontainerdisk-init]'
+    observedGeneration: 1
+    reason: ContainersNotInitialized
+    status: "False"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2025-11-10T16:17:38Z"
+    message: 'containers with unready status: [guest-console-log compute volumecontainerdisk]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2025-11-10T16:17:38Z"
+    message: 'containers with unready status: [guest-console-log compute volumecontainerdisk]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2025-11-10T16:17:38Z"
+    observedGeneration: 1
     status: "True"
     type: PodScheduled
+  containerStatuses:
+  - image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: ""
+    lastState: {}
+    name: compute
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: PodInitializing
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-private
+      name: private
+    - mountPath: /var/run/kubevirt
+      name: public
+    - mountPath: /var/run/kubevirt-ephemeral-disks
+      name: ephemeral-disks
+    - mountPath: /var/run/libvirt
+      name: libvirt-runtime
+    - mountPath: /var/run/kubevirt/sockets
+      name: sockets
+    - mountPath: /var/run/kubevirt/container-disks
+      name: container-disks
+    - mountPath: /var/run/kubevirt/hotplug-disks
+      name: hotplug-disks
+  - image: mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
+    imageID: ""
+    lastState: {}
+    name: volumecontainerdisk
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: PodInitializing
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-ephemeral-disks/container-disk-data/0db2c294-c52e-4609-ab18-cfd86f00cb81
+      name: container-disks
+    - mountPath: /usr/bin
+      name: virt-bin-share-dir
+  hostIP: 10.138.15.192
+  hostIPs:
+  - ip: 10.138.15.192
+  initContainerStatuses:
+  - image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: ""
+    lastState: {}
+    name: guest-console-log
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: PodInitializing
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-private
+      name: private
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - image: quay.io/kubevirt/virt-launcher:v1.6.2
+    imageID: ""
+    lastState: {}
+    name: container-disk-binary
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: PodInitializing
+    volumeMounts:
+    - mountPath: /init/usr/bin
+      name: virt-bin-share-dir
+  - image: mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
+    imageID: ""
+    lastState: {}
+    name: volumecontainerdisk-init
+    ready: false
+    restartCount: 0
+    started: false
+    state:
+      waiting:
+        reason: PodInitializing
+    volumeMounts:
+    - mountPath: /var/run/kubevirt-ephemeral-disks/container-disk-data/0db2c294-c52e-4609-ab18-cfd86f00cb81
+      name: container-disks
+    - mountPath: /usr/bin
+      name: virt-bin-share-dir
+  observedGeneration: 1
   phase: Pending
   qosClass: Burstable
+  startTime: "2025-11-10T16:17:38Z"
