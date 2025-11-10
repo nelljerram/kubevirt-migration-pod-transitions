@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34805"
+  resourceVersion: "34810"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -436,6 +436,12 @@ status:
     observedGeneration: 1
     status: "True"
     type: PodScheduled
+  - lastProbeTime: "2025-11-10T16:17:51Z"
+    lastTransitionTime: "2025-11-10T16:17:51Z"
+    message: the virtual machine is not paused
+    reason: NotPaused
+    status: "True"
+    type: kubevirt.io/virtual-machine-unpaused
   containerStatuses:
   - allocatedResources:
       cpu: 100m
