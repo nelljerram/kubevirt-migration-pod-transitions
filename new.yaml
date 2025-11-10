@@ -38,7 +38,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34742"
+  resourceVersion: "34750"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -537,16 +537,29 @@ status:
     volumeMounts:
     - mountPath: /init/usr/bin
       name: virt-bin-share-dir
-  - image: mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
-    imageID: ""
+  - allocatedResources:
+      cpu: 1m
+      ephemeral-storage: 50M
+      memory: 1M
+    containerID: containerd://823fdde7fbdba8a18274aab78341d4d161838ebc35eadd0f6e82ea82adb87fc5
+    image: docker.io/mcas/kubevirt-ubuntu-20.04:latest
+    imageID: docker.io/mcas/kubevirt-ubuntu-20.04@sha256:35158058769932812d8ec3ba76985b6f3b02ba288e33a22c77445a7b7f8b3e30
     lastState: {}
     name: volumecontainerdisk-init
     ready: false
+    resources:
+      limits:
+        cpu: 10m
+        memory: 40M
+      requests:
+        cpu: 1m
+        ephemeral-storage: 50M
+        memory: 1M
     restartCount: 0
-    started: false
+    started: true
     state:
-      waiting:
-        reason: PodInitializing
+      running:
+        startedAt: "2025-11-10T16:17:41Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-ephemeral-disks/container-disk-data/0db2c294-c52e-4609-ab18-cfd86f00cb81
       name: container-disks
