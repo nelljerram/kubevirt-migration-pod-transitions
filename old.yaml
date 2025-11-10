@@ -3,8 +3,8 @@ kind: Pod
 metadata:
   annotations:
     cni.projectcalico.org/containerID: b41a3fb9e7bb175dc1a379ebd8adf50ff407a7a778887676e3e7ab26be8a5765
-    cni.projectcalico.org/podIP: 192.168.120.75/32
-    cni.projectcalico.org/podIPs: 192.168.120.75/32
+    cni.projectcalico.org/podIP: ""
+    cni.projectcalico.org/podIPs: ""
     descheduler.alpha.kubernetes.io/request-evict-only: ""
     kubectl.kubernetes.io/default-container: compute
     kubevirt.io/allow-pod-bridge-network-live-migration: "true"
@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34857"
+  resourceVersion: "34858"
   uid: 999fb02f-8cb5-426e-9545-7f7bee526159
 spec:
   affinity:
