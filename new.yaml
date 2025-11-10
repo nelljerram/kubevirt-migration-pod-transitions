@@ -35,7 +35,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34711"
+  resourceVersion: "34714"
   uid: 21507dfa-58d9-4a90-8962-02520ef8cc04
 spec:
   affinity:
@@ -265,6 +265,7 @@ spec:
       name: container-disks
     - mountPath: /usr/bin
       name: virt-bin-share-dir
+  nodeName: nell-bz-nlg8-kadm-node-1
   nodeSelector:
     cpu-feature.node.kubevirt.io/amd-ssbd: "true"
     cpu-feature.node.kubevirt.io/amd-stibp: "true"
@@ -402,5 +403,10 @@ spec:
   - emptyDir: {}
     name: hotplug-disks
 status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2025-11-10T16:17:38Z"
+    status: "True"
+    type: PodScheduled
   phase: Pending
   qosClass: Burstable
