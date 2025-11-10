@@ -39,7 +39,7 @@ metadata:
     kind: VirtualMachineInstance
     name: vm1
     uid: 0db2c294-c52e-4609-ab18-cfd86f00cb81
-  resourceVersion: "34858"
+  resourceVersion: "34864"
   uid: 999fb02f-8cb5-426e-9545-7f7bee526159
 spec:
   affinity:
@@ -415,27 +415,26 @@ status:
     status: "True"
     type: kubevirt.io/virtual-machine-unpaused
   - lastProbeTime: null
-    lastTransitionTime: "2025-11-10T16:16:01Z"
+    lastTransitionTime: "2025-11-10T16:18:00Z"
     observedGeneration: 1
-    status: "True"
+    status: "False"
     type: PodReadyToStartContainers
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:16:04Z"
     observedGeneration: 1
+    reason: PodCompleted
     status: "True"
     type: Initialized
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:52Z"
-    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
-    reason: ContainersNotReady
+    reason: PodCompleted
     status: "False"
     type: Ready
   - lastProbeTime: null
     lastTransitionTime: "2025-11-10T16:17:52Z"
-    message: 'containers with unready status: [compute volumecontainerdisk]'
     observedGeneration: 1
-    reason: ContainersNotReady
+    reason: PodCompleted
     status: "False"
     type: ContainersReady
   - lastProbeTime: null
@@ -537,7 +536,7 @@ status:
     imageID: quay.io/kubevirt/virt-launcher@sha256:66f02bfd67bfdbe59ea9c0139270d9efba4e1491e1ef81bccde5bd6c7794333d
     lastState: {}
     name: guest-console-log
-    ready: true
+    ready: false
     resources:
       limits:
         cpu: 15m
@@ -546,9 +545,13 @@ status:
         cpu: 5m
         memory: 35M
     restartCount: 0
-    started: true
+    started: false
     state:
-      running:
+      terminated:
+        containerID: containerd://3cc4511079dd99ef2e832adf776a575582199cb2d0dfb8ecf1b4f31a3d53e837
+        exitCode: 0
+        finishedAt: "2025-11-10T16:17:59Z"
+        reason: Completed
         startedAt: "2025-11-10T16:16:00Z"
     volumeMounts:
     - mountPath: /var/run/kubevirt-private
